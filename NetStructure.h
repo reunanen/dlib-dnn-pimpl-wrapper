@@ -20,7 +20,7 @@
 #ifdef DLIB_DNN_PIMPL_WRAPPER_GRAYSCALE_INPUT
 #error TODO: implement grayscale input
 #else
-typedef dlib::input_rgb_image_pyramid<dlib::pyramid_down<6>> input_layer_type;
+typedef dlib::input_rgba_image_pyramid<dlib::pyramid_down<6>> input_layer_type;
 #endif
 
 // ----------------------------------------------------------------------------------------
