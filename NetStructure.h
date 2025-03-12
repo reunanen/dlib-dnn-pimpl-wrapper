@@ -34,10 +34,10 @@ template <long num_filters, typename SUBNET> using con5d = dlib::con<num_filters
 // A 3x3 conv layer that doesn't do any downsampling
 template <long num_filters, typename SUBNET> using con3 = dlib::con<num_filters,3,3,1,1,SUBNET>;
 
-// Now we can define the 8x downsampling block in terms of conv5d blocks.
+// Now we can define the 2x downsampling block in terms of a conv5d block.
 // We also use relu and batch normalization in the standard way.
-template <typename SUBNET> using bdownsampler = dlib::relu<dlib::bn_con<con5d<32,dlib::relu<dlib::bn_con<con5d<32,dlib::relu<dlib::bn_con<con5d<32,SUBNET>>>>>>>>>;
-template <typename SUBNET> using adownsampler = dlib::relu<dlib::affine<con5d<32,dlib::relu<dlib::affine<con5d<32,dlib::relu<dlib::affine<con5d<32,SUBNET>>>>>>>>>;
+template <typename SUBNET> using bdownsampler = dlib::relu<dlib::bn_con<con5d<32,SUBNET>>>;
+template <typename SUBNET> using adownsampler = dlib::relu<dlib::affine<con5d<32,SUBNET>>>;
 
 // The rest of the network will be 3x3 conv layers with batch normalization and
 // relu.  So we define the 3x3 block we will use here.
